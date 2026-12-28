@@ -1,0 +1,19 @@
+title: Security Event Log Cleared
+id: 4f2c651e-cb9f-5704-a75c-6bba5b531fe4
+status: stable
+description: Windows güvenlik günlüğünün temizlenmesi (Camgöz CG-006)
+author: Muhammed Sakzeki
+date: 2026/12/23
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Planlı bakım (değişiklik kaydı olmadan kabul edilmemeli)
+level: critical

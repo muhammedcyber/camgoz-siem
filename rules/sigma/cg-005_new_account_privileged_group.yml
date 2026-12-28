@@ -1,0 +1,26 @@
+title: Newly Created Account Added to Privileged Group
+id: 5eb3dc6c-9fc9-5b61-9a39-a643b6be52ae
+status: experimental
+description: Oluşturulduktan kısa süre sonra yetkili gruba eklenen hesap (Camgöz CG-005)
+author: Muhammed Sakzeki
+date: 2026/12/23
+tags:
+  - attack.persistence
+  - attack.t1098
+  - attack.t1136.001
+logsource:
+  product: windows
+  service: security
+detection:
+  created:
+    EventID: 4720
+  added:
+    EventID:
+      - 4728
+      - 4732
+      - 4756
+  condition: created and added   # aynı hesap için 30 dakika içinde (korelasyon)
+  timeframe: 30m
+falsepositives:
+  - Yeni işe başlayan bir yöneticinin hesabının açılması (değişiklik kaydıyla doğrulanmalı)
+level: critical

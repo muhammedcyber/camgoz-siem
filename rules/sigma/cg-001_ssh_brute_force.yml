@@ -1,0 +1,21 @@
+title: SSH Brute-Force Attempt
+id: c30e4c4c-f48a-57ae-945d-a5150b5ada62
+status: experimental
+description: Aynı kaynak IP'den kısa sürede çok sayıda başarısız SSH girişi (Camgöz CG-001)
+author: Muhammed Sakzeki
+date: 2026/12/23
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  product: linux
+  service: auth
+detection:
+  keywords:
+    - 'Failed password for'
+  condition: keywords | count() by src_ip > 10
+  timeframe: 5m
+falsepositives:
+  - Şifresini unutan ve tekrar tekrar deneyen kullanıcı
+  - Yanlış yapılandırılmış otomasyon betikleri
+level: high

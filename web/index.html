@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camgöz SIEM</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>try { const h = document.documentElement; h.dataset.theme = localStorage.getItem("camgoz-tema") || "dark"; h.dataset.rail = localStorage.getItem("camgoz-menu") || "open"; } catch {}</script>
+</head>
+<body>
+<div id="alarm" class="alarm" aria-live="assertive" hidden></div>
+<div id="gate" class="gate" hidden>
+  <form id="gate-form" class="gate-card">
+    <div class="gate-brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="var(--text)"><rect x="15" y="6" width="34" height="6" rx="3"/><rect x="7" y="15" width="30" height="6" rx="3"/><rect x="41" y="15" width="16" height="6" rx="3"/><rect x="7" y="24" width="50" height="6" rx="3"/><rect x="46" y="33" width="10" height="6" rx="3"/><rect x="12" y="42" width="40" height="6" rx="3"/><rect x="20" y="51" width="24" height="6" rx="3"/></g><rect x="8" y="33" width="34" height="6" rx="3" fill="var(--crit-f)"/></svg><span>Camgöz<small>SIEM</small></span></div>
+    <h1 id="gate-title">Giriş yap</h1>
+    <p id="gate-sub" class="gate-sub"></p>
+    <label id="gate-name-l" hidden>Adın<input id="gate-name" type="text" autocomplete="name"></label>
+    <label>Kullanıcı adı<input id="gate-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Şifre<input id="gate-pass" type="password" autocomplete="current-password" required></label>
+    <p id="gate-err" class="gate-err" role="alert" aria-live="polite"></p>
+    <button type="submit" id="gate-btn" class="gate-btn">Giriş yap</button>
+  </form>
+</div>
+
+<aside class="rail">
+  <a class="brand" href="#/overview" aria-label="Camgöz SIEM, ana sayfa"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><g fill="var(--text)"><rect x="15" y="6" width="34" height="6" rx="3"/><rect x="7" y="15" width="30" height="6" rx="3"/><rect x="41" y="15" width="16" height="6" rx="3"/><rect x="7" y="24" width="50" height="6" rx="3"/><rect x="46" y="33" width="10" height="6" rx="3"/><rect x="12" y="42" width="40" height="6" rx="3"/><rect x="20" y="51" width="24" height="6" rx="3"/></g><rect x="8" y="33" width="34" height="6" rx="3" fill="var(--crit-f)"/></svg><span>Camgöz<small>SIEM</small></span></a>
+  <nav id="nav" aria-label="Sayfalar">
+    <h2>İzleme</h2>
+    <a href="#/overview" data-route="overview" title="Genel bakış"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM14 7h6V4h-6zM4 20h6v-3H4z"/></svg><span>Genel bakış</span></a>
+    <a href="#/system" data-route="system" title="Sistem durumu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.500-7 5 14 2.500-7h4"/></svg><span>Sistem durumu</span></a>
+    <h2>Güvenlik</h2>
+    <a href="#/alerts" data-route="alerts" title="Vakalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.500 6v5.500c0 4.600 3.100 8.300 7.500 9.500 4.400-1.200 7.500-4.900 7.500-9.500V6z"/><path d="M12 8.500v4M12 15.700v.1"/></svg><span>Vakalar</span><b id="nav-open"></b></a>
+    <a href="#/sessions" data-route="sessions" title="Oturum hareketleri"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-3.600 3-5.500 6.500-5.500 1.400 0 2.600.3 3.600.9M15 17.500h6.500M19 15l2.500 2.500L19 20"/></svg><span>Oturum hareketleri</span></a>
+    <a href="#/rules" data-route="rules" title="Tespit kuralları"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Tespit kuralları</span></a>
+    <h2>Loglar</h2>
+    <a href="#/events" data-route="events" title="Tüm loglar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h9l5 5v12H5z"/><path d="M14 3.500v5h5M8.500 13h7M8.500 16.500h7"/></svg><span>Tüm loglar</span></a>
+    <a href="#/hunt" data-route="hunt" class="wr" title="Yapay zekaya sor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4.500 4v-4H4z"/><path d="M10 9.200c.3-1 1-1.400 2-1.400 1.200 0 2 .6 2 1.500 0 1.300-2 1.300-2 2.600M12 13.700v.1"/></svg><span>Yapay zekaya sor</span></a>
+    <h2>Cihazlar</h2>
+    <a href="#/devices" data-route="devices" title="Cihazlar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="1.500"/><path d="M8.500 20h7M12 16.500V20"/></svg><span>Cihazlar</span></a>
+    <a href="#/sources" data-route="sources" title="Cihaz bağla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V3.500M15 7V3.500M6.500 7h11v4a5.500 5.500 0 0 1-11 0zM12 16.500v4"/></svg><span>Cihaz bağla</span></a>
+    <h2>Raporlar</h2>
+    <a href="#/report" data-route="report" title="Güvenlik raporu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><span>Güvenlik raporu</span></a>
+    <h2 class="admin-only">Yönetim</h2>
+    <a href="#/users" data-route="users" class="admin-only" title="Kullanıcılar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16.2 5.5a2.8 2.8 0 0 1 0 5.4M15.8 14.5c1.4.6 2.4 1.9 2.7 4"/></svg><span>Kullanıcılar</span></a>
+  </nav>
+  <div class="rail-foot"><i id="ai-dot"></i><span id="ai-state"></span></div>
+</aside>
+<div class="stage">
+  <header class="bar">
+    <button class="ico" id="fold" title="Menüyü daralt ya da aç" aria-label="Menüyü daralt ya da aç"><svg viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M9.500 4.500v15"/></svg></button>
+    <form id="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input type="search" placeholder="Loglarda IP, hesap ya da mesaj ara" aria-label="Loglarda ara"><kbd>/</kbd></form>
+    <div class="seg wr" id="mode" role="group" aria-label="Gösterilen veri"><button data-mode="live">Canlı</button><button data-mode="demo">Demo</button></div>
+    <button class="ico" id="tour-go" title="Burada ne var? Tanıtım turu" aria-label="Tanıtım turunu başlat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.700c.2-1.300 1.100-2 2.400-2 1.400 0 2.300.8 2.300 1.900 0 1.700-2.400 1.800-2.400 3.500M12 16.200v.1"/></svg></button>
+    <div class="bell-wrap"><button class="ico" id="bell" title="Bildirimler" aria-label="Bildirimler" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4"/></svg><b id="bell-n"></b></button><div id="notif" class="notif" hidden></div></div>
+    <div id="whoami" class="whoami"></div>
+    <button class="theme-switch" id="theme" role="switch" aria-label="Tema değiştir"><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4 8.200 8.200 0 1 0 20 14.200z"/></svg><span class="knob"></span></button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div id="scrim" hidden></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Log açıklaması" hidden></aside>
+<section id="tour" role="dialog" aria-label="Tanıtım turu" hidden></section>
+<div id="tip" hidden></div>
+<div id="toast" role="status"></div>
+<script src="lib/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
