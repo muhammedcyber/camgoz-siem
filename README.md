@@ -11,7 +11,7 @@ Linux ve Windows kimlik doğrulama loglarını toplar, MITRE ATT&CK ile eşleşt
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Isolation%20Forest-F7931E?logo=scikitlearn&logoColor=white)
 ![Ollama](https://img.shields.io/badge/LLM-Ollama%20(yerel)-000000)
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-mapped-C41E3A)
-![License](https://img.shields.io/badge/license-MIT-blue)
+![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-lightgrey)
 
 </div>
 
@@ -200,14 +200,12 @@ Camgöz bir öğrenme ve portfolyo projesidir; üretim ortamı için tasarlanmam
 - UEBA modeli kullanıcıların normalini öğrenmek için birkaç günlük veriye ihtiyaç duyar.
 - API'de kimlik doğrulama yoktur; bu yüzden varsayılan olarak yalnızca `127.0.0.1` üzerinden dinler.
 
-## Yol haritası
+## Geliştirme planı
 
-- [ ] TLS ile şifreli syslog
-- [ ] Sigma kurallarını doğrudan çalıştırabilen motor
-- [ ] Tehdit istihbaratı zenginleştirme (AbuseIPDB, GeoIP)
-- [ ] Alarm bildirimleri (Telegram / e-posta)
-- [ ] Otomatik müdahale (SOAR): şüpheli IP'yi güvenlik duvarında engelleme
+Camgöz, yazarı tarafından aktif olarak geliştirilmektedir. Planlanan sonraki aşamalar: TLS ile şifreli syslog taşıması, Sigma kurallarını doğrudan çalıştıran bir tespit motoru, tehdit istihbaratı zenginleştirme (AbuseIPDB, GeoIP), Telegram ve e-posta alarm bildirimleri, ve otomatik müdahale (SOAR) ile şüpheli adreslerin güvenlik duvarında engellenmesi.
 
-## Lisans
+## Lisans ve kullanım
 
-MIT · **Muhammed Sakzeki**
+© 2026 **Muhammed Sakzeki** — Tüm hakları saklıdır.
+
+Bu depo bir portfolyo ve gösterim çalışmasıdır; kaynak kod yalnızca incelenmek üzere herkese açık olarak paylaşılmıştır. Yazarın önceden yazılı izni olmadan kodun tamamının ya da bir bölümünün kopyalanması, kullanılması, değiştirilmesi, dağıtılması veya türev çalışma üretilmesi serbest değildir. İzin veya iş birliği için yazarla iletişime geçebilirsiniz. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
