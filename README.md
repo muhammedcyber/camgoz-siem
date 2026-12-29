@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ Camgöz SIEM
+# 🛡️ Camgöz Mini SIEM
 
 **Yapay zeka destekli, tamamen yerel çalışan hafif SIEM**
 
